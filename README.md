@@ -9,6 +9,7 @@ banking or legal cases.
 
 ## Data
 Dataset link : https://www.kaggle.com/datasets/matteocarnebella/cedar-signatures 
+
 CEDAR: 55 people, each with 24 genuine and 24 forged signatures.
 Download it from Kaggle (search "CEDAR signature") and unzip into `data/`.
 Files must be named like `original_1_1.png` and `forgeries_1_1.png`

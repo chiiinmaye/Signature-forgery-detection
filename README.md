@@ -48,8 +48,23 @@ Then run test.py as above.
 ![Service running on kind](screenshot.png)
 
 ## EDA
-See `notebook.ipynb`: class balance, image sizes, ink density, genuine and
-forged examples, and mean and variation images.
+Full plots are in `notebook.ipynb`.
+
+- **Balance:** 2,640 images, half genuine and half forged. Each of the 55 people
+  has exactly 24 of each. No missing values.
+- **Image size:** width 264 to 888 px (mean 544), height 145 to 816 px (mean 350).
+  Images are cropped to the signature, padded to a square and resized to 224x224.
+- **Ink density:** mean 4.2% of pixels (range 1.0% to 14.0%). Genuine and forged
+  distributions overlap almost completely (median about 4% for both).
+- **Width, height, aspect ratio:** medians are close (aspect about 1.5 genuine,
+  1.6 forged), so these simple features cannot separate the classes. Forgeries
+  have more extreme widths and heights.
+- **Examples (people 1 and 2):** genuine scans have a grey paper background,
+  forgeries a nearly white one, and several forged strokes look fainter. Some
+  forgeries differ visibly in letter shapes and spacing, others look very close.
+- **Mean and std images (person 1):** that person's genuine signatures are
+  concentrated in the same areas, while the forgeries are more scattered. Some
+  genuine scans also contain a vertical line from the scanned form.
 
 ## Model selection
 3 epochs per run, compared by best validation AUC.
@@ -76,5 +91,8 @@ Final model: first row above, 10 epochs, best epoch by validation AUC (0.855).
   0.85 between epochs, so the test score could differ a lot with another split.
 - Training loss falls to near zero while validation AUC does not improve
   steadily, which suggests overfitting.
+- Genuine and forged scans differ in background shade and stroke darkness.
+  Preprocessing removes most of the background, but the model may still use
+  scanning differences instead of handwriting shape, which would inflate scores.
 - The model was trained and tested on CEDAR only. Other pens, scanners or
   signing styles will likely perform worse.

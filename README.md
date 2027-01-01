@@ -47,7 +47,19 @@ Interactive docs: http://localhost:9696/docs
 Then run test.py as above.
 
 ## Deployment proof
-![Service running on kind](screenshot.png)
+![Service running on kind](output1.png)
+
+Service running on kind
+
+![Prediction from the deployed service](output2.png)
+
+Prediction from the deployed service
+
+![Pods and services](kubernetes.png)
+
+Deployement proof
+
+
 
 ## EDA
 Full plots are in `notebook.ipynb`.

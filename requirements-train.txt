@@ -1,0 +1,9 @@
+-r requirements.txt
+torch
+torchvision
+onnx
+scikit-learn
+pandas
+matplotlib
+jupyter
+requests
